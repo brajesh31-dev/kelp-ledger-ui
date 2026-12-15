@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-lot-expiry",
+  "version": "1.0.0",
+  "description": "Sort tracked lots by entered expiry dates, reveal a watch window, and identify the earliest eligible lot.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./lot-expiry.js",
+  "files": [
+    "lot-expiry.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
