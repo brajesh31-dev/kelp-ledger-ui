@@ -15,14 +15,19 @@ const spec={
  read:r=>`P${r.percentile} by nearest rank: ${r.cutoff} days (rank ${r.rank} of ${r.sorted.length}) · ${r.over} exceeded ${r.target} days.`,
  rows:r=>[['Minimum',r.min],['Median',r.median],['Maximum',r.max],['Nearest-rank result',r.cutoff],['Over target',r.over]],
  paint:r=>{
-  const band=Math.max(1,r.max,r.target),x=n=>82+516*n/band,rank=x(r.cutoff),target=x(r.target);
-  return `<path class="accent" d="M${target} 104v91" stroke="#deb083" stroke-dasharray="4 4"/><path class="pulse" d="M${rank} 113l-8-14h16Zm0 0v36" stroke="#f3d694" fill="#f3d694"/>`+
-    r.sorted.map((n,i)=>`<circle class="veil" cx="${x(n)}" cy="${140+i%6*9}" r="3.6" fill="${n>r.target?'#d1a079':'#aabf8e'}" style="animation-delay:${Math.min(200,i*14)}ms"/>`).join('')+
-    `<text x="83" y="215" class="caption">0</text><text x="598" y="215" text-anchor="end" class="caption">${band} DAYS</text>`;
+  const band=Math.max(1,r.max,r.target),x=n=>82+516*n/band,rank=x(r.cutoff),target=x(r.target),tally=new Map();
+  for(const n of r.sorted)tally.set(n,(tally.get(n)??0)+1);
+  const shares=[...tally.values()],highest=Math.max(1,...shares);
+  return `<path class="accent" d="M${target} 97v103" stroke="#deb083" stroke-dasharray="4 4"/><path class="pulse" d="M${rank} 113l-8-14h16Zm0 0v36" stroke="#f3d694" fill="#f3d694"/>`+
+    [...tally].map(([n,count],i)=>{
+     const pos=x(n),h=55*count/highest;
+     return `<g class="veil" style="animation-delay:${Math.min(200,i*15)}ms"><path d="M${pos} 194v-${h}" stroke="${n>r.target?'#d9a77b':'#c4d8ae'}" stroke-width="2"/><circle cx="${pos}" cy="${194-h}" r="${2.5+2*count/highest}" fill="${n>r.target?'#d1a079':'#aabf8e'}" stroke="#283f35" stroke-width=".6"/>${tally.size<=10&&count>1?`<text x="${pos}" y="${188-h}" class="readout" style="font-size:10px">${count}</text>`:''}</g>`;
+    }).join('')+
+    `<text x="83" y="216" class="caption">0</text><text x="598" y="216" text-anchor="end" class="caption">${band} DAYS</text>`;
  }
 };
 const css=`<style>
-:host{display:block;color:#f6e6c6;--line:#7b8e81}*{box-sizing:border-box}svg{display:block;width:100%;height:auto;overflow:visible}.etch{fill:none;stroke:#d3bf8b;stroke-width:1.2;opacity:.45}.caption{fill:#ffe2a5;font:11px ui-monospace,monospace;letter-spacing:1.5px}.readout{fill:#f4e4b6;dominant-baseline:middle;text-anchor:middle;font:18px Georgia,serif}.pulse{transform-box:fill-box;transform-origin:center;animation:press .39s cubic-bezier(.2,.7,.32,1.12) both}.veil{animation:ink .42s .09s both}.accent{animation:ink .39s .16s both}@keyframes press{from{transform:translateY(4px) scaleY(.94)}to{transform:none}}@keyframes ink{from{opacity:.22}to{opacity:1}}fieldset{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end;margin:.7rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.65rem}legend{padding:0 .35rem;font-weight:650}label{display:grid;align-content:start;gap:.2rem;flex:1 1 8rem;min-width:0}.wide{flex-basis:100%}input,textarea,select{font:inherit;width:100%;max-width:100%;min-height:44px;color:#ffefcc;background:#213a3d;border:1px solid #a0ae94;border-radius:.36rem;padding:.5rem}textarea{resize:vertical}input[type=date]{color-scheme:dark}:focus-visible{outline:3px solid #ffe1a4;outline-offset:3px}.help{color:#c8d1b6;font-size:.89rem;margin:0}.read{font-weight:650;margin:.6rem 0}.read:empty,.error:empty{display:none}.error{color:#ffcca2}.stale{opacity:.7}table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:.55rem;font-variant-numeric:tabular-nums}th,td{padding:.32rem .2rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #688076}caption{text-align:left;color:#c8d1b6}
+:host{display:block;color:#f6e6c6;--line:#7b8e81}*{box-sizing:border-box}svg{display:block;width:100%;height:auto;overflow:visible}.etch{fill:none;stroke:#d3bf8b;stroke-width:1.2;opacity:.45}.caption{fill:#ffe2a5;font:11px ui-monospace,monospace;letter-spacing:1.5px}.readout{fill:#f4e4b6;dominant-baseline:middle;text-anchor:middle;font:18px Georgia,serif}.pulse{transform-box:fill-box;transform-origin:center;animation:press .39s cubic-bezier(.2,.7,.32,1.12) both}.veil{animation:ink .42s .09s both}.accent{animation:ink .39s .16s both}@keyframes press{from{transform:translateY(4px) scaleY(.94)}to{transform:none}}@keyframes ink{from{opacity:.22}to{opacity:1}}fieldset{min-inline-size:0;display:flex;flex-wrap:wrap;gap:.55rem;align-items:end;margin:.7rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.65rem}legend{padding:0 .35rem;font-weight:650}label{display:grid;align-content:start;gap:.2rem;flex:1 1 8rem;min-width:0}.wide{flex-basis:100%}input,textarea,select{min-inline-size:0;font:inherit;width:100%;max-width:100%;min-height:44px;color:#ffefcc;background:#213a3d;border:1px solid #a0ae94;border-radius:.36rem;padding:.5rem}textarea{resize:vertical}input[type=date]{color-scheme:dark}:focus-visible{outline:3px solid #ffe1a4;outline-offset:3px}.help{color:#c8d1b6;font-size:.89rem;margin:0}.read{font-weight:650;margin:.6rem 0}.read:empty,.error:empty{display:none}.error{color:#ffcca2}.stale{opacity:.7}table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:.55rem;font-variant-numeric:tabular-nums}th,td{padding:.32rem .2rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #688076}caption{text-align:left;color:#c8d1b6}
 .veil{animation-name:sound}.pulse{animation-name:pin}@keyframes sound{from{transform:translateY(-11px);opacity:0}to{transform:none;opacity:1}}@keyframes pin{from{transform:translateY(-11px);opacity:.44}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pulse,.veil,.accent{animation:none}}
 </style>`;
@@ -33,9 +38,11 @@ const defs=`<defs>
 <linearGradient id="rust" x2=".25" y2="1"><stop stop-color="#f0c080"/><stop offset=".52" stop-color="#ad7d57"/><stop offset="1" stop-color="#604a40"/></linearGradient>
 <pattern id="stipple" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#e5cf91" opacity=".25"/><path d="M4 8h4m2-6h2" stroke="#e5cf91" stroke-width=".6" opacity=".24"/></pattern></defs>`;
 const art=`<svg aria-hidden="true" viewBox="0 0 680 300">${defs}
-<path d="M27 14h626l15 16v240l-15 15H27l-15-15V30Z" fill="url(#metal)" stroke="#b7a484"/>
+<path d="M28 15Q337 7 649 16L668 33V268l-17 14Q328 290 28 282l-16-14V31Z" fill="#d9cfaa" stroke="#a99f7d"/>
+<path d="M33 20q301-8 613 0l14 14v230l-13 13q-324 8-615 0l-13-14V34Z" fill="url(#metal)" stroke="#89927a" stroke-width=".6"/>
 <path d="M38 26h604l14 13v220l-14 14H38l-14-14V40Z" fill="url(#paper)" stroke="#9a9f79"/>
 <path d="M38 26h604l14 13v220l-14 14H38l-14-14V40Z" fill="url(#stipple)"/>
+<path d="M48 34Q286 29 641 34m-602 232q329 5 608 1m-610-226v44m608 135v40" fill="none" stroke="#e9d4a3" opacity=".33" stroke-width="1"/>
 ${spec.engraving}<g class="impression"></g><text x="42" y="255" class="caption">${spec.plate}</text></svg>`;
 const field=([key,label,type,config={}])=>{
  const desc=config.help?`<small class="help" id="hint-${key}">${escape(config.help)}</small>`:'',a=`data-name="${key}" ${desc?`aria-describedby="hint-${key}"`:''}`;
