@@ -1,0 +1,17 @@
+name: Documentation feedback
+description: Point to missing, unclear or incorrect instructions.
+title: "[Docs]: "
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page, section and version
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What were you trying to do?
+      description: Explain where the instructions got in the way and what outcome you expected.
+    validations:
+      required: true
