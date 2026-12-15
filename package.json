@@ -1,7 +1,7 @@
 {
   "name": "@brajesh31-dev/kelp-ledger-ui",
   "version": "1.0.0",
-  "description": "Three seed-catalogue inventory instruments with original tide-pool and engraved ledger artwork",
+  "description": "Ten offline stockkeeping instruments with original tide-pool and engraved ledger art",
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
@@ -10,7 +10,14 @@
     ".": "./kelp-ledger-ui.js",
     "./stock-correction": "./stock-correction/stock-correction.js",
     "./reorder-threshold": "./reorder-threshold/reorder-threshold.js",
-    "./dated-reconcile": "./dated-reconcile/dated-reconcile.js"
+    "./dated-reconcile": "./dated-reconcile/dated-reconcile.js",
+    "./lot-expiry": "./lot-expiry/lot-expiry.js",
+    "./shelf-capacity": "./shelf-capacity/shelf-capacity.js",
+    "./receipt-inspection": "./receipt-inspection/receipt-inspection.js",
+    "./cycle-count": "./cycle-count/cycle-count.js",
+    "./transfer-planner": "./transfer-planner/transfer-planner.js",
+    "./shrinkage-trend": "./shrinkage-trend/shrinkage-trend.js",
+    "./lead-time-spread": "./lead-time-spread/lead-time-spread.js"
   },
   "files": [
     "kelp-ledger-ui.js",
@@ -19,7 +26,17 @@
     "NOTICE.md",
     "stock-correction/stock-correction.js",
     "reorder-threshold/reorder-threshold.js",
-    "dated-reconcile/dated-reconcile.js"
+    "dated-reconcile/dated-reconcile.js",
+    "lot-expiry/lot-expiry.js",
+    "shelf-capacity/shelf-capacity.js",
+    "receipt-inspection/receipt-inspection.js",
+    "cycle-count/cycle-count.js",
+    "transfer-planner/transfer-planner.js",
+    "shrinkage-trend/shrinkage-trend.js",
+    "lead-time-spread/lead-time-spread.js",
+    "docs/kelp-banner.svg",
+    "docs/ARCHITECTURE.md",
+    "docs/ACCESSIBILITY.md"
   ],
   "engines": {
     "node": ">=22"
