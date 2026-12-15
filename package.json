@@ -29,5 +29,9 @@
     "test:browser": "node tests/chromium.mjs",
     "test:packages": "node tests/packages.mjs",
     "build": "node tools/build.mjs"
-  }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "homepage": "https://brajesh31-dev.github.io/kelp-ledger-ui/"
 }
