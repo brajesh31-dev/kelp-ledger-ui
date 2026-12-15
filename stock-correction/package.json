@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-stock-correction",
+  "version": "1.0.0",
+  "description": "Inspect a stock record, draft a recount, then record it or restore its retained quantity.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./stock-correction.js",
+  "files": [
+    "stock-correction.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
