@@ -5,7 +5,7 @@ if(!/^[a-f0-9]{40}$/.test(sha))throw new Error('Invalid source SHA');
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 await rm('dist',{recursive:true,force:true});
 await mkdir('dist/docs',{recursive:true});
-for(const f of ['index.html','gallery.css','kelp-ledger-ui.js','LICENSE','NOTICE.md','README.md','CONTRIBUTING.md','SECURITY.md','CHANGELOG.md','docs/parcel-banner.svg','docs/ARCHITECTURE.md','docs/ACCESSIBILITY.md','llms.txt'])await copyFile(f,'dist/'+f);
+for(const f of ['index.html','gallery.css','kelp-ledger-ui.js','LICENSE','NOTICE.md','README.md','CONTRIBUTING.md','SECURITY.md','CHANGELOG.md','docs/kelp-banner.svg','docs/ARCHITECTURE.md','docs/ACCESSIBILITY.md','llms.txt'])await copyFile(f,'dist/'+f);
 for(const dir of ['stock-correction','reorder-threshold','dated-reconcile']){
  await mkdir('dist/'+dir);
  for(const name of ['index.html',dir+'.js','README.md','LICENSE'])await copyFile(dir+'/'+name,'dist/'+dir+'/'+name);
