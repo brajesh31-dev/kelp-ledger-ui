@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 260" role="img" aria-labelledby="t">
+<title id="t">Kelp Ledger: Coastal Stock Book</title>
+<defs><linearGradient id="p"><stop stop-color="#243b3c"/><stop offset="1" stop-color="#162d32"/></linearGradient><pattern id="g" width="24" height="11" patternUnits="userSpaceOnUse"><path d="M1 3h9m6 5h6" stroke="#bea273" stroke-opacity=".24" stroke-width=".6"/></pattern></defs>
+<rect width="1020" height="260" rx="22" fill="url(#p)"/><rect x="13" y="13" width="994" height="234" rx="16" fill="url(#g)" stroke="#b39972"/>
+<path d="M718 183c-44-35-16-112 41-136 62-25 146-12 192 27 44 38 21 113-26 134-49 22-155 17-207-25Z" fill="#3c5b55" stroke="#cdb284"/>
+<path d="M716 165q64-21 116 4t131-33m-245 52q61-26 115-5t130-31M739 119q83-26 101-9t97-13" fill="none" stroke="#a9b889" opacity=".61"/>
+<path d="M846 208q-41-80-93-121 37 4 55 26l16 38-28-6 33 24Zm-2 0Q829 118 881 58c-2 28-23 46-27 75 18-19 35-25 51-26-14 16-37 28-53 44l-5 13q25-19 48-15c-13 12-33 16-46 26Zm3-1q24-66 83-86c-3 20-43 28-56 50 22-5 40-15 54-9-11 9-22 15-48 19l-25 18Z" fill="#b2ae66" stroke="#d2c783" stroke-width="1.7"/>
+<path d="M56 64h50m-50 140h537m-537 8h124" stroke="#d5bc89" opacity=".75"/>
+<text x="58" y="86" fill="#dcba83" font-family="monospace" font-size="16" letter-spacing="4">VOLUME 01 · THE TIDE POOL PLATES</text>
+<text x="55" y="155" fill="#fbebc6" font-family="Georgia,serif" font-size="67">Kelp Ledger</text>
+<text x="60" y="186" fill="#c5d0b2" font-family="monospace" font-size="17" letter-spacing="3">COASTAL STOCK BOOK</text></svg>
