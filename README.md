@@ -3,6 +3,8 @@
 # Kelp Ledger UI
 Three offline browser instruments for stockkeeping, with an original tide-pool plate, a stippled consumption register and paired inventory slips. The demonstration trays and counts are invented.
 
+[Live gallery](https://brajesh31-dev.github.io/kelp-ledger-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/kelp-ledger-ui/releases)
+
 ## Contents
 - [Try the controls](#try-the-controls)
 - [Integrate](#integrate)
@@ -13,7 +15,7 @@ Three offline browser instruments for stockkeeping, with an original tide-pool p
 Serve this directory (for example `python3 -m http.server 4173`). Open the root gallery to use all three controls directly. Use a standalone route to load exactly one instrument. In Stock Correction choose a tray, enter a different quantity, and watch the tide trace lift without changing the committed table. Apply or discard the draft. Each page holds its own in-memory stock data.
 
 ## Integrate
-Copy a standalone browser module or import the umbrella. The manifest names do not imply registry publication.
+Copy a standalone browser module or import the umbrella. For GitHub Packages, authenticate with GitHub and set the `@brajesh31-dev` scope to `https://npm.pkg.github.com`. Install the umbrella `@brajesh31-dev/kelp-ledger-ui@1.0.0` or pick one package from the table. Keep registry credentials outside the checkout.
 
 | Control | API | Local package |
 | --- | --- | --- |
