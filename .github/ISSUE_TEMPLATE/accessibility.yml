@@ -1,0 +1,18 @@
+name: Accessibility feedback
+description: Report focus, keyboard, reduced-motion or assistive technology behavior.
+title: "[Accessibility]: "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Route, browser and input or assistive technology
+      description: Include the project version and whether reduced motion was enabled.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What did you try, what happened and what did you expect?
+      description: Use the original sample tray data or other non-sensitive content.
+    validations:
+      required: true
