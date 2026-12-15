@@ -1,0 +1,16 @@
+# Architecture
+Each independent custom element couples a pure calculation with labelled native inputs and an original SVG plate. Shadow DOM isolates the artwork. No shared runtime, clock-based forecast, database, synchronization, or external fetches. Each instance owns its state and the root bundle only re-exports modules.
+
+```mermaid
+flowchart LR
+    A[Select stock by stable ID] --> B[Editable candidate count]
+    B --> C[Validated patch and tide preview]
+    C -->|Record| D[Replace quantity by ID]
+    C -->|Discard or Escape| E[Restore original quantity]
+    D --> F[Update native committed table and emit copied patch]
+    G[Historical usage + lead time] --> H[Review threshold]
+    I[Dated opening/count inputs] --> J[Validate calendar range and arithmetic]
+    J --> K[Signed reconciliation]
+```
+
+Record writes swap the new array only after validation. Quantity zero is a valid counted result. Threshold averages all entered days, not just displayed bars. Reconciliation uses UTC date-only timestamps so daylight-saving changes do not alter day counts.
