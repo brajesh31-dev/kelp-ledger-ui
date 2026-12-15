@@ -55,14 +55,14 @@ jobs:
           test -z "$(git ls-remote --tags origin "refs/tags/$tag")"
           out="$RUNNER_TEMP/kelp-ledger-release"
           mkdir "$out"
-          for d in . stock-correction reorder-threshold dated-reconcile; do
+          for d in . stock-correction reorder-threshold dated-reconcile lot-expiry shelf-capacity receipt-inspection cycle-count transfer-planner shrinkage-trend lead-time-spread; do
             test "$version" = "$(cd "$d" && node -p 'require("./package.json").version')"
             (cd "$d" && npm pack --offline --ignore-scripts --pack-destination "$out")
           done
-          test "$(find "$out" -name '*.tgz' | wc -l)" -eq 4
+          test "$(find "$out" -name '*.tgz' | wc -l)" -eq 11
           git archive --format=zip -o "$out/kelp-ledger-ui-$version-source.zip" --prefix="kelp-ledger-ui-$version/" "$EXPECTED_SHA"
           (cd "$out" && sha256sum *.tgz *.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
           test "$EXPECTED_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)"
           gh release create "$tag" "$out"/* --target "$EXPECTED_SHA" --title "Kelp Ledger UI $tag" --notes-file CHANGELOG.md
           test "$EXPECTED_SHA" = "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)"
-          test "$(gh release view "$tag" --json assets --jq '.assets|length')" = 6
+          test "$(gh release view "$tag" --json assets --jq '.assets|length')" = 13
