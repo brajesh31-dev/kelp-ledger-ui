@@ -3,7 +3,7 @@ import {spawnSync} from "node:child_process";
 import {mkdtempSync,writeFileSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {resolve,join} from "node:path";
-const all=["stock-correction","reorder-threshold","dated-reconcile"];
+const all=["stock-correction","reorder-threshold","dated-reconcile","lot-expiry","shelf-capacity","receipt-inspection","cycle-count","transfer-planner","shrinkage-trend","lead-time-spread"];
 const call=(cmd,args,cwd)=>{
   const r=spawnSync(cmd,args,{cwd,encoding:"utf8"});
   if(r.status!==0)throw Error(r.stderr||r.stdout||String(r.error));
