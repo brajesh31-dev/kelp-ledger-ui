@@ -1,0 +1,4 @@
+# Contributing
+Reproduce a change on the standalone route before checking the gallery. Record which browser, package version or commit, and input path exposed the issue. Keep stable IDs separate from display names. Keep draft state distinct from accepted values, and cover invalid quantities, reused names, zero counts, calendar boundaries and exact threshold equality.
+
+Edit art in the module where the data lives; preserve the qualitative relationship between the drawing and real state. Never tie committed data to transition completion. Use original artwork or document applicable third-party terms, and keep visual expressions readable without animation. Follow the model, offline package and Chromium checks in the README. Keep one meaningful file per commit; do not include identifying stock or ordering data in test fixtures.
