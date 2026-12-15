@@ -37,7 +37,7 @@ jobs:
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" | jq -e 'flatten | length == 0'
           SHA="$(git rev-parse HEAD)"
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$SHA&branch=main&event=push&status=success" --jq '.total_count' | grep -Eq '^[1-9][0-9]*$'
-          for d in . stock-correction reorder-threshold dated-reconcile; do
+          for d in . stock-correction reorder-threshold dated-reconcile lot-expiry shelf-capacity receipt-inspection cycle-count transfer-planner shrinkage-trend lead-time-spread; do
             [[ "v$(node -p "require('./$d/package.json').version")" == "$TAG" ]]
           done
           npm test
@@ -47,7 +47,7 @@ jobs:
           REGISTRY: https://npm.pkg.github.com
         run: |
           set -euo pipefail
-          for d in . stock-correction reorder-threshold dated-reconcile; do
+          for d in . stock-correction reorder-threshold dated-reconcile lot-expiry shelf-capacity receipt-inspection cycle-count transfer-planner shrinkage-trend lead-time-spread; do
             (
               cd "$d"
               pkg="$(node -p "require('./package.json').name")@${TAG#v}"
