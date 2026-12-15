@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-cycle-count",
+  "version": "1.0.0",
+  "description": "Draw a repeatable sample without replacement from a list of bin IDs.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./cycle-count.js",
+  "files": [
+    "cycle-count.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
