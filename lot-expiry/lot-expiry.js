@@ -20,13 +20,18 @@ const spec={
  engraving:`<path class="etch" d="M67 78h546M67 215h546M67 93h546M67 228h546"/><path d="M73 113h535v24H73Z" fill="#1b3034" stroke="#b29d73"/><path class="etch" d="M87 125h505" stroke-dasharray="2 5"/><text x="73" y="66" class="caption">EARLIEST FIRST →</text><path class="etch" d="M68 202v-49m544 49v-49"/>`,
  read:r=>`${r.overdue} past date · ${r.watch} in watch window · first dated lot not past: ${r.eligible??'none'}.`,
  rows:r=>r.rows.map(x=>[x.id,x.expiry,x.units,x.status]),
- paint:r=>r.rows.slice(0,8).map((v,i)=>{
-  const x=112+i*64;
-  return `<g class="pulse" style="animation-delay:${i*25}ms"><path d="M${x-17} 112h34v88l-17-10-17 10Z" fill="url(#${v.status==='Later'?'leaf':'rust'})" stroke="#dec28d"/><circle cx="${x}" cy="124" r="3" fill="#2e443a"/><path d="M${x-9} 157h18m-18 7h18m-18 7h18" stroke="#355149"/><text x="${x}" y="148" class="readout" style="font-size:14px;fill:#223d38">${i+1}</text></g>`;
- }).join('')
+ paint:r=>{
+ const rows=r.rows.slice(0,12),lo=Math.min(0,...rows.map(x=>x.delta)),hi=Math.max(1,...rows.map(x=>x.delta));
+ const x=day=>100+480*(day-lo)/Math.max(1,hi-lo),today=x(0),stacks=new Map();
+ return `<path d="M${today} 100v111" stroke="#f5d398" stroke-width="1.7" stroke-dasharray="3 4"/><text x="${today}" y="233" text-anchor="middle" class="caption" style="font-size:9px">REVIEW DAY</text>`+rows.map((v,i)=>{
+  const base=x(v.delta),clump=stacks.get(v.delta)??0;stacks.set(v.delta,clump+1);
+  const shift=(clump%3)*(clump%2?14:-11),y=108+26*(clump%3)+(i%2)*7,pos=Math.max(65,Math.min(625,base+shift));
+  return `<g class="pulse" style="animation-delay:${Math.min(i*18,190)}ms"><path d="M${base} 126Q${pos} 130 ${pos} ${y+11}" stroke="#b7b392" fill="none"/><path d="M${pos-15} ${y}h30v48l-15-7-15 7Z" fill="url(#${v.status==='Later'?'leaf':'rust'})" stroke="#e6c697" stroke-width=".9"/><path d="M${pos-12} ${y+4}h24v32h-24Z" fill="url(#stipple)" stroke="#364e47" stroke-opacity=".60" stroke-width=".7"/><circle cx="${pos}" cy="${y+8}" r="2.4" fill="#28473f"/><text x="${pos}" y="${y+24}" class="readout" style="font-size:12px;fill:#1d3934">${i+1}</text>${v.id===r.eligible?`<path d="M${pos-18} ${y+48}h36" stroke="#ffedb8" stroke-width="2.7"/>`:''}</g>`;
+ }).join('');
+ }
 };
 const css=`<style>
-:host{display:block;color:#f6e6c6;--line:#7b8e81}*{box-sizing:border-box}svg{display:block;width:100%;height:auto;overflow:visible}.etch{fill:none;stroke:#d3bf8b;stroke-width:1.2;opacity:.45}.caption{fill:#ffe2a5;font:11px ui-monospace,monospace;letter-spacing:1.5px}.readout{fill:#f4e4b6;dominant-baseline:middle;text-anchor:middle;font:18px Georgia,serif}.pulse{transform-box:fill-box;transform-origin:center;animation:press .39s cubic-bezier(.2,.7,.32,1.12) both}.veil{animation:ink .42s .09s both}.accent{animation:ink .39s .16s both}@keyframes press{from{transform:translateY(4px) scaleY(.94)}to{transform:none}}@keyframes ink{from{opacity:.22}to{opacity:1}}fieldset{display:flex;flex-wrap:wrap;gap:.55rem;align-items:end;margin:.7rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.65rem}legend{padding:0 .35rem;font-weight:650}label{display:grid;align-content:start;gap:.2rem;flex:1 1 8rem;min-width:0}.wide{flex-basis:100%}input,textarea,select{font:inherit;width:100%;max-width:100%;min-height:44px;color:#ffefcc;background:#213a3d;border:1px solid #a0ae94;border-radius:.36rem;padding:.5rem}textarea{resize:vertical}input[type=date]{color-scheme:dark}:focus-visible{outline:3px solid #ffe1a4;outline-offset:3px}.help{color:#c8d1b6;font-size:.89rem;margin:0}.read{font-weight:650;margin:.6rem 0}.read:empty,.error:empty{display:none}.error{color:#ffcca2}.stale{opacity:.7}table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:.55rem;font-variant-numeric:tabular-nums}th,td{padding:.32rem .2rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #688076}caption{text-align:left;color:#c8d1b6}
+:host{display:block;color:#f6e6c6;--line:#7b8e81}*{box-sizing:border-box}svg{display:block;width:100%;height:auto;overflow:visible}.etch{fill:none;stroke:#d3bf8b;stroke-width:1.2;opacity:.45}.caption{fill:#ffe2a5;font:11px ui-monospace,monospace;letter-spacing:1.5px}.readout{fill:#f4e4b6;dominant-baseline:middle;text-anchor:middle;font:18px Georgia,serif}.pulse{transform-box:fill-box;transform-origin:center;animation:press .39s cubic-bezier(.2,.7,.32,1.12) both}.veil{animation:ink .42s .09s both}.accent{animation:ink .39s .16s both}@keyframes press{from{transform:translateY(4px) scaleY(.94)}to{transform:none}}@keyframes ink{from{opacity:.22}to{opacity:1}}fieldset{min-inline-size:0;display:flex;flex-wrap:wrap;gap:.55rem;align-items:end;margin:.7rem 0;border:1px solid var(--line);border-radius:.55rem;padding:.65rem}legend{padding:0 .35rem;font-weight:650}label{display:grid;align-content:start;gap:.2rem;flex:1 1 8rem;min-width:0}.wide{flex-basis:100%}input,textarea,select{min-inline-size:0;font:inherit;width:100%;max-width:100%;min-height:44px;color:#ffefcc;background:#213a3d;border:1px solid #a0ae94;border-radius:.36rem;padding:.5rem}textarea{resize:vertical}input[type=date]{color-scheme:dark}:focus-visible{outline:3px solid #ffe1a4;outline-offset:3px}.help{color:#c8d1b6;font-size:.89rem;margin:0}.read{font-weight:650;margin:.6rem 0}.read:empty,.error:empty{display:none}.error{color:#ffcca2}.stale{opacity:.7}table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:.55rem;font-variant-numeric:tabular-nums}th,td{padding:.32rem .2rem;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #688076}caption{text-align:left;color:#c8d1b6}
 .pulse{transform-origin:center top;animation-name:hang}@keyframes hang{0%{transform:rotate(-9deg) translateY(-9px);opacity:.35}62%{transform:rotate(3deg) translateY(2px)}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.pulse,.veil,.accent{animation:none}}
 </style>`;
@@ -37,9 +42,11 @@ const defs=`<defs>
 <linearGradient id="rust" x2=".25" y2="1"><stop stop-color="#f0c080"/><stop offset=".52" stop-color="#ad7d57"/><stop offset="1" stop-color="#604a40"/></linearGradient>
 <pattern id="stipple" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#e5cf91" opacity=".25"/><path d="M4 8h4m2-6h2" stroke="#e5cf91" stroke-width=".6" opacity=".24"/></pattern></defs>`;
 const art=`<svg aria-hidden="true" viewBox="0 0 680 300">${defs}
-<path d="M27 14h626l15 16v240l-15 15H27l-15-15V30Z" fill="url(#metal)" stroke="#b7a484"/>
+<path d="M28 15Q337 7 649 16L668 33V268l-17 14Q328 290 28 282l-16-14V31Z" fill="#d9cfaa" stroke="#a99f7d"/>
+<path d="M33 20q301-8 613 0l14 14v230l-13 13q-324 8-615 0l-13-14V34Z" fill="url(#metal)" stroke="#89927a" stroke-width=".6"/>
 <path d="M38 26h604l14 13v220l-14 14H38l-14-14V40Z" fill="url(#paper)" stroke="#9a9f79"/>
 <path d="M38 26h604l14 13v220l-14 14H38l-14-14V40Z" fill="url(#stipple)"/>
+<path d="M48 34Q286 29 641 34m-602 232q329 5 608 1m-610-226v44m608 135v40" fill="none" stroke="#e9d4a3" opacity=".33" stroke-width="1"/>
 ${spec.engraving}<g class="impression"></g><text x="42" y="255" class="caption">${spec.plate}</text></svg>`;
 const field=([key,label,type,config={}])=>{
  const desc=config.help?`<small class="help" id="hint-${key}">${escape(config.help)}</small>`:'',a=`data-name="${key}" ${desc?`aria-describedby="hint-${key}"`:''}`;
