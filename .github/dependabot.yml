@@ -10,5 +10,12 @@ updates:
       - /stock-correction
       - /reorder-threshold
       - /dated-reconcile
+      - /lot-expiry
+      - /shelf-capacity
+      - /receipt-inspection
+      - /cycle-count
+      - /transfer-planner
+      - /shrinkage-trend
+      - /lead-time-spread
     schedule:
       interval: weekly
