@@ -1,8 +1,15 @@
 # Kelp Ledger UI
-Three browser-native inventory tools for counting, threshold checks, and dated reconciliation. Local inputs only.
+Ten browser-native inventory tools. Local inputs only.
 - [README](README.md)
 - [Stock Correction](stock-correction/README.md)
 - [Reorder Threshold](reorder-threshold/README.md)
 - [Dated Reconciliation](dated-reconcile/README.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Accessibility](docs/ACCESSIBILITY.md)
+- [Lot Expiry Queue](lot-expiry/README.md)
+- [Shelf Capacity](shelf-capacity/README.md)
+- [Receipt Inspection](receipt-inspection/README.md)
+- [Cycle Count Sampler](cycle-count/README.md)
+- [Transfer Planner](transfer-planner/README.md)
+- [Shrinkage Trend](shrinkage-trend/README.md)
+- [Lead-Time Spread](lead-time-spread/README.md)
