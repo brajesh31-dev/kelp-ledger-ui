@@ -264,6 +264,20 @@ try{
   }
   await isolate('shrinkage-trend');await tap('textarea');await editPeriods('A | 20 | 24\nB | 80 | 75');
   assert.equal(await run('widget.result.rate'),1);assert.equal(await run("getComputedStyle(el('.veil')).animationName"),'none');
+  await open('/examples/stock-note/');
+  const note=()=>run("document.querySelector('#summary').textContent");
+  assert.match(await note(),/Recorded stock 17 · Review line 21/);
+  await run("document.querySelector('kelp-stock-correction').shadowRoot.querySelector('input').focus()");
+  await key('ArrowUp','ArrowUp',38);
+  assert.match(await note(),/Recorded stock 17 · Review line 21/);
+  await run("document.querySelector('kelp-stock-correction').shadowRoot.querySelector('.record').click()");
+  assert.match(await note(),/Recorded stock 18 · Review line 21/);
+  await run("document.querySelector('kelp-reorder-threshold').shadowRoot.querySelector('.onHand').focus()");
+  await key('ArrowUp','ArrowUp',38);
+  assert.match(await note(),/Recorded stock 18 · Review line 21/);
+  await run("document.querySelector('#restore').click()");
+  assert.match(await note(),/Recorded stock 17 · Review line 21/);
+  assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
   assert.deepEqual(exceptions,[]);
   console.log('Chromium gallery and isolated routes: native keyboard, staged art, retained draft/cancel/commit, 390px real touch and reduced motion passed.');
 }finally{
