@@ -21,7 +21,7 @@ jobs:
           node-version: '24'
       - run: npm test && npm run test:packages
       - name: Chrome interaction tests
-        run: CHROME_PATH=/usr/bin/google-chrome npm run test:browser
+        run: npm run build && SITE_ROOT=dist CHROME_PATH=/usr/bin/google-chrome npm run test:browser
       - name: Build exact-source Pages files
         if: github.ref == 'refs/heads/main'
         run: npm run build
