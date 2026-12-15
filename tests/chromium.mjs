@@ -63,7 +63,7 @@ try{
     throw Error('Page never loaded: '+path);
   };
   await cdp('Runtime.enable');await cdp('Page.bringToFront');await cdp('Emulation.setFocusEmulationEnabled',{enabled:true});
-  const tags=['stock-correction','reorder-threshold','dated-reconcile'];
+  const tags=['stock-correction','reorder-threshold','dated-reconcile','lot-expiry','shelf-capacity','receipt-inspection','cycle-count','transfer-planner','shrinkage-trend','lead-time-spread'];
   await open('/');
   assert.equal(await run(JSON.stringify(tags)+".every(s=>document.querySelector('kelp-'+s)?.shadowRoot)"),true);
   const isolate=async slug=>{
@@ -115,6 +115,36 @@ try{
   await run("el('[data-key=later]').value='2026-05-03';el('[data-key=later]').dispatchEvent(new Event('input',{bubbles:true}))");
   assert.equal(await run('widget.result.later'),'2026-05-18');assert.match(await run("el('.status').textContent"),/count date later/);
   await capture('dated-reconcile');
+  const cases=[
+    ['lot-expiry','[data-name=watchDays]','widget.inputs.watchDays',5,6,'widget.result.eligible','DL-07'],
+    ['shelf-capacity','[data-name=reserved]','widget.inputs.reserved',4,5,'widget.result.free',4],
+    ['receipt-inspection','[data-name=held]','widget.inputs.held',8,9,'widget.result.accepted',65],
+    ['cycle-count','[data-name=size]','widget.inputs.size',4,5,'widget.result.sample.length',5],
+    ['transfer-planner','[data-name=capacity]','widget.inputs.capacity',53,54,'widget.result.approved',32],
+    ['lead-time-spread','[data-name=target]','widget.inputs.target',9,10,'widget.result.over',2]
+  ];
+  for(const [slug,selector,input,start,after,read,expected] of cases){
+    await isolate(slug);
+    assert.equal(await run(input),start);
+    await run(`window.acted=[];widget.addEventListener('input',e=>acted.push(e.isTrusted));el(${JSON.stringify(selector)}).focus();`);
+    await key('ArrowUp','ArrowUp',38);
+    assert.equal(await run(input),after,slug);
+    assert.equal(await run(read),expected,slug);
+    assert.equal(await run('acted.at(-1)'),true,slug);
+    assert.notEqual(await run("getComputedStyle(el('.pulse,.veil')).animationName"),'none',slug);
+    assert.ok(await run("el('tbody').rows.length"),slug);
+    await capture(slug);
+  }
+  const editPeriods=async value=>{
+   for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key:'a',code:'KeyA',windowsVirtualKeyCode:65,modifiers:2});
+   await cdp('Input.insertText',{text:value});
+  };
+  await isolate('shrinkage-trend');await run("el('textarea').focus()");
+  await editPeriods('First | 20 | 19\nSecond | 80 | 76');
+  assert.equal(await run('widget.result.rate'),5);assert.equal(await run("el('tbody').rows.length"),2);
+  await editPeriods('First | 0 | 1');
+  assert.match(await run("el('.error').textContent"),/last valid/);assert.equal(await run('widget.result.rate'),5);
+  await capture('shrinkage-trend');
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
@@ -138,6 +168,34 @@ try{
   "[data-key=counted]": [
     "el('[data-key=counted]').scrollIntoView({block:'center'})",
     "(()=>{const r=el('[data-key=counted]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+"[data-name=watchDays]": [
+    "el(\"[data-name=watchDays]\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"[data-name=watchDays]\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "[data-name=reserved]": [
+    "el(\"[data-name=reserved]\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"[data-name=reserved]\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "[data-name=held]": [
+    "el(\"[data-name=held]\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"[data-name=held]\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "[data-name=size]": [
+    "el(\"[data-name=size]\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"[data-name=size]\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "[data-name=capacity]": [
+    "el(\"[data-name=capacity]\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"[data-name=capacity]\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "[data-name=target]": [
+    "el(\"[data-name=target]\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"[data-name=target]\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "textarea": [
+    "el(\"textarea\").scrollIntoView({block:'center'})",
+    "(()=>{const r=el(\"textarea\").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
   ]
 });
   const tap=async selector=>{
@@ -158,6 +216,16 @@ try{
   await isolate('dated-reconcile');await tap('[data-key=counted]');await key('ArrowDown','ArrowDown',40);
   assert.equal(await run('widget.result.delta'),-3);
   assert.equal(await run("getComputedStyle(el('.seal')).transitionDuration"),'0s');
+  for(const [slug,selector,input,start,after,read,expected] of cases){
+    await isolate(slug);await tap(selector);
+    assert.equal(await run(`panel.activeElement===el(${JSON.stringify(selector)})`),true,slug);
+    await key('ArrowUp','ArrowUp',38);
+    assert.equal(await run(input),after,slug);
+    assert.equal(await run(read),expected,slug);
+    assert.equal(await run("getComputedStyle(el('.pulse,.veil')).animationName"),'none',slug);
+  }
+  await isolate('shrinkage-trend');await tap('textarea');await editPeriods('A | 20 | 24\nB | 80 | 75');
+  assert.equal(await run('widget.result.rate'),1);assert.equal(await run("getComputedStyle(el('.veil')).animationName"),'none');
   assert.deepEqual(exceptions,[]);
   console.log('Chromium gallery and isolated routes: native keyboard, staged art, retained draft/cancel/commit, 390px real touch and reduced motion passed.');
 }finally{
