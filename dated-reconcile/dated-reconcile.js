@@ -20,8 +20,8 @@ ${[['expected',74,'EXPECTED'],['counted',447,'COUNTED']].map(([k,x,label])=>`<g 
 <path d="M8 0h166l14 16v169H0V12Z" fill="url(#card)" stroke="#e5cb99" stroke-width="1.5"/>
 <path d="M8 0h166l14 16v169H0V12Z" fill="url(#fibres)" opacity=".82"/>
 <path d="M12 14h155l9 10v144H12Z" fill="none" stroke="#62745e"/><path d="M23 60h142m-142 76h142m-142 8h104" fill="none" stroke="#527356" stroke-dasharray="2 5"/>
-<text x="94" y="42" text-anchor="middle" fill="#294b42" font-size="12" font-family="monospace">${label}</text><text class="reading-${k}" x="94" y="115" text-anchor="middle" fill="#213f36" font-size="31" font-family="Georgia,serif">0</text></g></g>`).join('')}
-<g class="seal"><circle cx="350" cy="151" r="60" fill="#283d3d" stroke="#d0bb89" stroke-width="2"/><circle class="face" cx="350" cy="151" r="49" fill="#34695e" stroke="#9db48e" stroke-width="1.5"/><path d="M327 170q7-29 22-37t23-19m-20 19q15 2 25-7m-27 14q-6-10-6-20m-4 37q19-2 28-11" stroke="#eadbb1" stroke-width="2" fill="none"/>
+<text x="94" y="42" text-anchor="middle" fill="#294b42" font-size="12" font-family="monospace">${label}</text><text class="date-${k}" x="94" y="72" text-anchor="middle" fill="#3e6153" font-size="10" font-family="monospace"></text><text class="reading-${k}" x="94" y="115" text-anchor="middle" fill="#213f36" font-size="31" font-family="Georgia,serif">0</text></g></g>`).join('')}
+<g class="seal"><circle cx="350" cy="151" r="60" fill="#283d3d" stroke="#d0bb89" stroke-width="2"/><circle class="face" cx="350" cy="151" r="49" fill="#34695e" stroke="#9db48e" stroke-width="1.5"/><circle cx="350" cy="151" r="43" fill="url(#fibres)" stroke="#e0c499" stroke-dasharray="1.5 4" opacity=".69"/><path d="M327 170q7-29 22-37t23-19m-20 19q15 2 25-7m-27 14q-6-10-6-20m-4 37q19-2 28-11" stroke="#eadbb1" stroke-width="2" fill="none"/>
 <text x="350" y="233" text-anchor="middle" fill="#e6d0aa" font-size="12" font-family="monospace">RECONCILIATION</text></g></svg>`;
 const fields=[['earlier','Opening date'],['later','Count date'],['opening','Opening units'],['received','Receipts'],['used','Used'],['counted','Counted']];
 export class DatedReconcile extends HTMLElement{
@@ -30,7 +30,7 @@ export class DatedReconcile extends HTMLElement{
   super();this.#root=this.attachShadow({mode:'open'});
   this.#root.innerHTML=`<style>
 :host{display:block;color:#f9eacb}*{box-sizing:border-box}svg{display:block;width:100%;height:auto}.slip{transform:translateY(var(--rise,0px));transition:transform .35s cubic-bezier(.24,.73,.26,1.13)}.counted{transition-delay:.065s}.seal{transform-origin:350px 151px;transform:rotate(var(--tilt,0deg));transition:transform .4s .12s cubic-bezier(.23,.65,.32,1.27)}.face{transition:fill .28s .19s}.shortfall .face{fill:#a26449}.overage .face{fill:#567c63}
-fieldset{border:1px solid #71887b;border-radius:.5rem;padding:.65rem;margin:.65rem 0;display:flex;flex-wrap:wrap;gap:.55rem}legend{padding:0 .4rem}label{display:grid;gap:.2rem;flex:1 1 8rem;min-width:0}input{font:inherit;min-height:44px;width:100%;padding:.5rem;border:1px solid #9caf96;color:#ffefcc;background:#223b3f;border-radius:.4rem}input[type=date]{color-scheme:dark}:focus-visible{outline:3px solid #fde0a0;outline-offset:3px}.status{font-weight:650}@media(prefers-reduced-motion:reduce){.slip,.seal,.face{transition:none}}
+fieldset{min-inline-size:0;border:1px solid #71887b;border-radius:.5rem;padding:.65rem;margin:.65rem 0;display:flex;flex-wrap:wrap;gap:.55rem}legend{padding:0 .4rem}label{display:grid;gap:.2rem;flex:1 1 8rem;min-width:0}input{min-inline-size:0;font:inherit;min-height:44px;width:100%;padding:.5rem;border:1px solid #9caf96;color:#ffefcc;background:#223b3f;border-radius:.4rem}input[type=date]{color-scheme:dark}:focus-visible{outline:3px solid #fde0a0;outline-offset:3px}.status{font-weight:650}@media(prefers-reduced-motion:reduce){.slip,.seal,.face{transition:none}}
 </style>${plates}${[fields.slice(0,2),fields.slice(2)].map((group,i)=>`<fieldset><legend>${i?'Stock arithmetic':'Reconciliation period'}</legend>${group.map(([k,n])=>`<label>${n}<input data-key="${k}" required ${i?'type="number" min="0" max="999999" step="1"':'type="date"'}></label>`).join('')}</fieldset>`).join('')}<p class="status" aria-live="polite"></p>`;
   this.#root.addEventListener('input',()=>{
    const next=Object.fromEntries(Array.from(this.#root.querySelectorAll('input'),el=>[el.dataset.key,el.type==='date'?el.value:el.valueAsNumber]));
@@ -48,6 +48,8 @@ fieldset{border:1px solid #71887b;border-radius:.5rem;padding:.65rem;margin:.65r
   for(const key of ['expected','counted']){
    const el=s('.reading-'+key);el.textContent=r[key];el.setAttribute('font-size',r[key]>=100000?'23':'31');
   }
+  s('.date-expected').textContent=r.earlier;s('.date-counted').textContent=r.later;
+  s('.slip.expected').style.setProperty('--rise',Math.max(-8,Math.min(8,r.delta*.54))+'px');
   s('.slip.counted').style.setProperty('--rise',Math.max(-19,Math.min(19,-r.delta*1.4))+'px');
   s('.seal').style.setProperty('--tilt',Math.max(-20,Math.min(20,r.delta*2))+'deg');
   s('svg').classList.toggle('shortfall',r.delta<0);s('svg').classList.toggle('overage',r.delta>0);
