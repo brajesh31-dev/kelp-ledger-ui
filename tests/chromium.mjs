@@ -118,9 +118,31 @@ try{
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  const targets=Object.freeze({
+  "input": [
+    "el('input').scrollIntoView({block:'center'})",
+    "(()=>{const r=el('input').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  ".discard": [
+    "el('.discard').scrollIntoView({block:'center'})",
+    "(()=>{const r=el('.discard').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  ".record": [
+    "el('.record').scrollIntoView({block:'center'})",
+    "(()=>{const r=el('.record').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  ".safety": [
+    "el('.safety').scrollIntoView({block:'center'})",
+    "(()=>{const r=el('.safety').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ],
+  "[data-key=counted]": [
+    "el('[data-key=counted]').scrollIntoView({block:'center'})",
+    "(()=>{const r=el('[data-key=counted]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()"
+  ]
+});
   const tap=async selector=>{
-   await run(`el(${JSON.stringify(selector)}).scrollIntoView({block:'center'});`);await delay(110);
-   const pos=await run(`(()=>{const r=el(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);
+   const [scroll,measure]=targets[selector];await run(scroll);await delay(110);
+   const pos=await run(measure);
    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pos,id:0}]});
    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(90);
   };
