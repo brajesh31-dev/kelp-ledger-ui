@@ -14,3 +14,5 @@ flowchart LR
 ```
 
 Record writes swap the new array only after validation. Quantity zero is a valid counted result. Threshold averages all entered days, not just displayed bars. Reconciliation uses UTC date-only timestamps so daylight-saving changes do not alter day counts.
+
+The seven additional plates calculate independently from native-field inputs. Their last valid input is replaced only after validation; tables and visuals share the same calculation result. Lot order uses a stable date sort; the cycle sampler makes a reproducible shuffled copy with no reliance on given display order. Transfer computes source and destination quantities together so their sum remains invariant. Shrinkage aggregates counts before dividing, while lead-time spread sorts observed values and computes nearest-rank statistics. No animation callback can commit a quantity or affect any calculation.
