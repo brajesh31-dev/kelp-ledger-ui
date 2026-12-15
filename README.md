@@ -1,3 +1,5 @@
+![Kelp Ledger, Coastal Stock Book and original tide-pool illustration](docs/kelp-banner.svg)
+
 # Kelp Ledger UI
 Three offline browser instruments for stockkeeping, with an original tide-pool plate, a stippled consumption register and paired inventory slips. The demonstration trays and counts are invented.
 
