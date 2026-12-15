@@ -1,0 +1,14 @@
+name: Feature proposal
+description: Suggest a use case or practical improvement for the coastal stock book.
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Describe the task and what is missing today
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Existing alternatives and input or compatibility considerations
