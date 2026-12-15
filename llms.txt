@@ -1,0 +1,8 @@
+# Kelp Ledger UI
+Three browser-native inventory tools for counting, threshold checks, and dated reconciliation. Local inputs only.
+- [README](README.md)
+- [Stock Correction](stock-correction/README.md)
+- [Reorder Threshold](reorder-threshold/README.md)
+- [Dated Reconciliation](dated-reconcile/README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Accessibility](docs/ACCESSIBILITY.md)
