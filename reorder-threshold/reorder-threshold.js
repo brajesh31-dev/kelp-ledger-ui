@@ -15,13 +15,13 @@ const map=`<svg viewBox="0 0 690 338" aria-hidden="true"><defs>
 <path d="M40 28h611l15 14v253l-15 15H39l-15-15V43Z" fill="url(#paper)"/>
 <g fill="none" stroke="#c2c1a2" opacity=".55"><path d="M75 55h540v150H75ZM75 89h540m-540 37h540m-540 37h540" stroke-dasharray="3 5"/><path d="M52 73h11m-7 14h7m-11 16h11m-7 14h7m-11 16h11m-7 14h7m-11 16h11m-7 14h7m-11 16h11"/></g>
 <g class="days"></g>
-<path d="M75 245h540v29H75Z" fill="#1b3032" stroke="#92a98d"/><path d="M81 258h528" stroke="#acc4a4" stroke-dasharray="2 7"/>
+<path d="M68 237h554v46H68Z" fill="#665d47" stroke="#d9c091"/><path d="M75 245h540v29H75Z" fill="#1b3032" stroke="#92a98d"/><path d="M82 249h524m-524 20h524" stroke="#c9c2a3" opacity=".37"/><path d="M81 258h528" stroke="#acc4a4" stroke-dasharray="2 7"/>
 <rect class="available" x="82" y="251" width="525" height="15" rx="4" fill="#8fae91"/>
 <g class="gate"><path d="M82 239l-8-11h16Zm0 0v43m0 0-8 9h16Z" stroke="#f6d097" fill="#c6a469" stroke-width="1.5"/></g>
 <text x="75" y="224" fill="#e3cb9e" font-size="10" font-family="monospace">RECORDED USE →</text><text x="552" y="297" fill="#e3cb9e" font-size="10" font-family="monospace">STOCK LINE</text></svg>`;
 const style=`<style>
 :host{display:block;color:#f8e9cd}*{box-sizing:border-box}svg{display:block;width:100%;height:auto}.day{transform-box:view-box;transform-origin:0 201px;animation:print .36s both;animation-delay:var(--wait)}@keyframes print{from{transform:scaleY(.14);opacity:.25}to{transform:scaleY(1);opacity:1}}.available{transform-origin:82px 0;transform:scaleX(var(--fill));transition:transform .32s cubic-bezier(.2,.65,.34,1.16),fill .27s}.gate{transform:translateX(var(--gate));transition:transform .38s .1s cubic-bezier(.2,.65,.34,1.14)}.low .available{fill:#d49e74}
-fieldset{border:1px solid #71887b;border-radius:.5rem;padding:.65rem;margin:.65rem 0;display:flex;flex-wrap:wrap;gap:.55rem}legend{padding:0 .4rem}label{display:grid;gap:.2rem;flex:1 1 8rem;min-width:0}textarea,input{font:inherit;min-height:44px;max-width:100%;padding:.53rem;border:1px solid #9caf96;color:#fdebcc;background:#223b3f;border-radius:.4rem}textarea{width:100%;resize:vertical}:focus-visible{outline:3px solid #fde0a0;outline-offset:3px}.status{font-weight:650}@media(prefers-reduced-motion:reduce){.day{animation:none}.available,.gate{transition:none}}
+fieldset{min-inline-size:0;border:1px solid #71887b;border-radius:.5rem;padding:.65rem;margin:.65rem 0;display:flex;flex-wrap:wrap;gap:.55rem}legend{padding:0 .4rem}label{display:grid;gap:.2rem;flex:1 1 8rem;min-width:0}textarea,input{min-inline-size:0;font:inherit;min-height:44px;max-width:100%;padding:.53rem;border:1px solid #9caf96;color:#fdebcc;background:#223b3f;border-radius:.4rem}textarea{width:100%;resize:vertical}:focus-visible{outline:3px solid #fde0a0;outline-offset:3px}.status{font-weight:650}@media(prefers-reduced-motion:reduce){.day{animation:none}.available,.gate{transition:none}}
 </style>`;
 export class ReorderThreshold extends HTMLElement{
  #root;#data={...defaults,history:[...defaults.history]};#historyKey='';
@@ -49,7 +49,7 @@ export class ReorderThreshold extends HTMLElement{
  }
  #paint(){
   const s=k=>this.#root.querySelector(k),r=this.result,data=this.#data.history,last=data.slice(-24),limit=Math.max(1,...last),slot=532/last.length;
-  const next=last.join(',');if(this.#historyKey!==next){this.#historyKey=next;s('.days').innerHTML=last.map((n,i)=>{const x=79+slot*i,w=slot*.71,y=n/limit*136;return `<path class="day" style="--wait:${Math.min(i*22,216)}ms" d="M${x} 201v-${y}h${w}v${y}Z" fill="url(#daily)" stroke="#d9c89d" stroke-width=".7"/>`;}).join('');}
+  const next=last.join(',');if(this.#historyKey!==next){this.#historyKey=next;s('.days').innerHTML=last.map((n,i)=>{const x=79+slot*i,w=slot*.71,y=n/limit*136;return `<g class="day" style="--wait:${Math.min(i*22,216)}ms"><path d="M${x} 201v-${y}h${w}v${y}Z" fill="url(#daily)" stroke="#d9c89d" stroke-width=".7"/><path d="M${x+1} ${201-y}h${Math.max(0,w-2)}v${y}h-${Math.max(0,w-2)}Z" fill="url(#paper)" opacity=".77"/><path d="M${x} ${201-y}q${w/2} 2 ${w} 0" fill="none" stroke="#e0d6ac" opacity=".72"/></g>`;}).join('');}
   const max=Math.max(1,this.#data.onHand,r.threshold);
   s('.available').style.setProperty('--fill',this.#data.onHand/max);
   s('.gate').style.setProperty('--gate',r.threshold/max*525+'px');
