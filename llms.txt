@@ -13,3 +13,8 @@ Ten browser-native inventory tools. Local inputs only.
 - [Transfer Planner](transfer-planner/README.md)
 - [Shrinkage Trend](shrinkage-trend/README.md)
 - [Lead-Time Spread](lead-time-spread/README.md)
+
+- [Interaction contracts](docs/INTERACTION.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Stock note](examples/stock-note/index.html)
+- [Verification](docs/VERIFICATION.md)
