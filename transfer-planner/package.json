@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-transfer-planner",
+  "version": "1.0.0",
+  "description": "Preview an inventory transfer limited by both a source reserve and the destination\u2019s available space.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./transfer-planner.js",
+  "files": [
+    "transfer-planner.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
