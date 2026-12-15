@@ -1,0 +1,18 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-lead-time-spread",
+  "version": "1.0.0",
+  "description": "Summarize observed lead times with a nearest-rank percentile, median and count over target.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./lead-time-spread.js",
+  "files": [
+    "lead-time-spread.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
