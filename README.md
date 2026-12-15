@@ -1,7 +1,7 @@
 ![Kelp Ledger, Coastal Stock Book and original tide-pool illustration](docs/kelp-banner.svg)
 
 # Kelp Ledger UI
-Three offline browser instruments for stockkeeping, with an original tide-pool plate, a stippled consumption register and paired inventory slips. The demonstration trays and counts are invented.
+Ten offline browser instruments for stockkeeping, from re-counting and expiry to transfers and supplier range checks. Original artwork includes the tide-pool plate, carved press slips, and a series of indigo coastal catalogue stamps. The demonstration trays and counts are invented.
 
 [Live gallery](https://brajesh31-dev.github.io/kelp-ledger-ui/) · [Versioned downloads](https://github.com/brajesh31-dev/kelp-ledger-ui/releases)
 
@@ -12,16 +12,23 @@ Three offline browser instruments for stockkeeping, with an original tide-pool p
 - [Guides](#guides)
 
 ## Try the controls
-Serve this directory (for example `python3 -m http.server 4173`). Open the root gallery to use all three controls directly. Use a standalone route to load exactly one instrument. In Stock Correction choose a tray, enter a different quantity, and watch the tide trace lift without changing the committed table. Apply or discard the draft. Each page holds its own in-memory stock data.
+Serve this directory (for example `python3 -m http.server 4173`). Open the root gallery to use all ten controls directly. Use a standalone route to load exactly one instrument. In Stock Correction choose a tray, enter a different quantity, and watch the tide trace lift without changing the committed table. Apply or discard the draft. Each page holds its own in-memory stock data.
 
 ## Integrate
-Copy a standalone browser module or import the umbrella. For GitHub Packages, authenticate with GitHub and set the `@brajesh31-dev` scope to `https://npm.pkg.github.com`. Install the umbrella `@brajesh31-dev/kelp-ledger-ui@1.0.0` or pick one package from the table. Keep registry credentials outside the checkout.
+Copy a standalone browser module or import the umbrella. When the candidate is available through GitHub Packages, authenticate with GitHub and set the `@brajesh31-dev` scope to `https://npm.pkg.github.com`. Install the umbrella `@brajesh31-dev/kelp-ledger-ui@1.0.0` or pick one package from the table. Keep registry credentials outside the checkout.
 
 | Control | API | Local package |
 | --- | --- | --- |
 | [Stock Correction](stock-correction/) | [Records, draft and commit](stock-correction/README.md) | `@brajesh31-dev/kelp-ledger-ui-stock-correction` |
 | [Reorder Threshold](reorder-threshold/) | [History and review line](reorder-threshold/README.md) | `@brajesh31-dev/kelp-ledger-ui-reorder-threshold` |
 | [Dated Reconciliation](dated-reconcile/) | [Date and delta rules](dated-reconcile/README.md) | `@brajesh31-dev/kelp-ledger-ui-dated-reconcile` |
+| [Lot Expiry Queue](lot-expiry/) | [Inputs and event](lot-expiry/README.md) | `@brajesh31-dev/kelp-ledger-ui-lot-expiry` |
+| [Shelf Capacity](shelf-capacity/) | [Inputs and event](shelf-capacity/README.md) | `@brajesh31-dev/kelp-ledger-ui-shelf-capacity` |
+| [Receipt Inspection](receipt-inspection/) | [Inputs and event](receipt-inspection/README.md) | `@brajesh31-dev/kelp-ledger-ui-receipt-inspection` |
+| [Cycle Count Sampler](cycle-count/) | [Inputs and event](cycle-count/README.md) | `@brajesh31-dev/kelp-ledger-ui-cycle-count` |
+| [Transfer Planner](transfer-planner/) | [Inputs and event](transfer-planner/README.md) | `@brajesh31-dev/kelp-ledger-ui-transfer-planner` |
+| [Shrinkage Trend](shrinkage-trend/) | [Inputs and event](shrinkage-trend/README.md) | `@brajesh31-dev/kelp-ledger-ui-shrinkage-trend` |
+| [Lead-Time Spread](lead-time-spread/) | [Inputs and event](lead-time-spread/README.md) | `@brajesh31-dev/kelp-ledger-ui-lead-time-spread` |
 
 ```html
 <kelp-stock-correction id="ledger"></kelp-stock-correction>
