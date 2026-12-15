@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-dated-reconcile",
+  "version": "1.0.0",
+  "description": "Compare expected with counted stock across an ordered pair of dates.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./dated-reconcile.js",
+  "files": [
+    "dated-reconcile.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
