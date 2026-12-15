@@ -1,0 +1,2 @@
+# Security
+The default components work in memory and do not transmit counts, store credentials, or write to a server. Integration code that persists event payloads must enforce its own authorization and validation. Report security-sensitive findings using a known private maintainer contact or repository private vulnerability reporting if available. Send only sanitized inputs and the affected commit or package version. Hosted security checks are outside this local fixture.
