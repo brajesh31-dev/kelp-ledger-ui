@@ -1,0 +1,15 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui-reorder-threshold",
+  "version": "1.0.0",
+  "description": "Derive a review point from your own daily use, lead time, buffer stock, and current stock.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "sideEffects": true,
+  "exports": "./reorder-threshold.js",
+  "files": [
+    "reorder-threshold.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
