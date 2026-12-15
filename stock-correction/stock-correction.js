@@ -25,7 +25,7 @@ const art=`<svg viewBox="0 0 720 376" aria-hidden="true">
 <pattern id="silt" width="23" height="17" patternUnits="userSpaceOnUse"><path d="M3 5h4m6 7h5m-10 3h2M18 3l2 1" stroke="#f5d7b4" stroke-width=".65" opacity=".32"/><circle cx="6" cy="13" r=".9" fill="#172d35"/></pattern>
 <clipPath id="basin"><path d="M84 173C73 99 163 42 259 51c95 8 140-27 233-6 66 15 142 45 149 116 4 65-36 94-91 118-77 34-134 22-204 27-81 8-182 21-232-27-29-28-17-60-30-106Z"/></clipPath>
 </defs>
-<path d="M25 14h670l15 379-15-32H25L10 345V29Z" fill="#1d3438" stroke="#837d62"/>
+<path d="M25 14h670l15 15v316l-15 16H25L10 345V29Z" fill="#1d3438" stroke="#837d62"/>
 <path d="M36 24h648l15 18v291l-12 17H36l-15-17V41Z" fill="url(#shore)" stroke="#b09270"/>
 <path d="M36 24h648l15 18v291l-12 17H36l-15-17V41Z" fill="url(#silt)"/>
 <path d="M73 176C59 90 163 33 259 41c100 10 142-30 238-8 80 18 154 53 154 124 5 74-33 107-95 132-82 33-148 25-207 30-93 8-188 24-242-30-30-30-20-68-34-113Z" fill="#1a282a" stroke="#b99a77" stroke-width="2"/>
