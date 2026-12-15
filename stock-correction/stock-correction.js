@@ -77,7 +77,7 @@ const art=`<svg class="pool" viewBox="0 0 720 395" aria-hidden="true">
 <path d="M119 140q18-39 56-59m4 220q40 13 73 14m292-248q39 11 56 27m-19 150q24-20 39-46" fill="none" stroke="#f6d8a7" opacity=".48" stroke-width="1.4"/>
 <g class="rail"><path d="M158 359q202-8 404 0v16q-202-8-404 0Z" fill="url(#rail)" stroke="#9d9c80" stroke-width=".8"/>
 <path d="M170 366q190-8 380 0" fill="none" stroke="#53604b" stroke-width="1.6"/><path d="M170 368h380" stroke="#fff7dc" stroke-dasharray="1 10.5" stroke-width="2" opacity=".78"/>
-<g class="railPin"><ellipse cx="360" cy="365" rx="13" ry="10" fill="#374a3e" opacity=".26"/><ellipse cx="360" cy="362.5" rx="9" ry="8" fill="#fae8be" stroke="#626f55" stroke-width="1.4"/><path d="M359 355v14m3-13v11" stroke="#90845e" stroke-width=".65"/></g><rect class="scrub-zone" x="148" y="337" width="423" height="58" fill="transparent"/>
+<g class="railPin"><ellipse cx="360" cy="365" rx="13" ry="10" fill="#374a3e" opacity=".26"/><ellipse cx="360" cy="362.5" rx="9" ry="8" fill="#fae8be" stroke="#626f55" stroke-width="1.4"/><path d="M359 355v14m3-13v11" stroke="#90845e" stroke-width=".65"/></g><rect class="scrub-zone" x="148" y="306" width="423" height="89" fill="transparent"/>
 </g>
 <text x="125" y="371" text-anchor="end" class="plateInk">LESS</text><text x="595" y="371" class="plateInk">MORE</text>
 </svg>`;
