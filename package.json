@@ -1,0 +1,33 @@
+{
+  "name": "@brajesh31-dev/kelp-ledger-ui",
+  "version": "1.0.0",
+  "description": "Three seed-catalogue inventory instruments with original tide-pool and engraved ledger artwork",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "sideEffects": true,
+  "exports": {
+    ".": "./kelp-ledger-ui.js",
+    "./stock-correction": "./stock-correction/stock-correction.js",
+    "./reorder-threshold": "./reorder-threshold/reorder-threshold.js",
+    "./dated-reconcile": "./dated-reconcile/dated-reconcile.js"
+  },
+  "files": [
+    "kelp-ledger-ui.js",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "stock-correction/stock-correction.js",
+    "reorder-threshold/reorder-threshold.js",
+    "dated-reconcile/dated-reconcile.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "test:packages": "node tests/packages.mjs",
+    "build": "node tools/build.mjs"
+  }
+}
