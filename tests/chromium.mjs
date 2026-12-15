@@ -66,10 +66,12 @@ try{
   const tags=['stock-correction','reorder-threshold','dated-reconcile','lot-expiry','shelf-capacity','receipt-inspection','cycle-count','transfer-planner','shrinkage-trend','lead-time-spread'];
   await open('/');
   assert.equal(await run(JSON.stringify(tags)+".every(s=>document.querySelector('kelp-'+s)?.shadowRoot)"),true);
+  let mobile=false;
   const isolate=async slug=>{
    await open('/'+slug+'/');assert.deepEqual(await run(JSON.stringify(tags)+".filter(s=>customElements.get('kelp-'+s))"),[slug]);
    await run(`window.widget=document.querySelector('kelp-${slug}');window.panel=widget.shadowRoot;window.el=s=>panel.querySelector(s);`);
    assert.equal(await run('document.documentElement.scrollWidth<=innerWidth'),true);
+   if(mobile)assert.deepEqual(await run('[innerWidth,visualViewport.scale]'),[390,1],slug);
   };
   const key=async(key,code,n)=>{
    for(const type of ['rawKeyDown','keyUp'])await cdp('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:n});
@@ -81,14 +83,39 @@ try{
    const shot=await cdp('Page.captureScreenshot',{format:'png'});
    await writeFile(join(process.env.SCREENSHOT_DIR,'kelp-'+name+'.png'),Buffer.from(shot.data,'base64'));
   };
+  const bindRail=async()=>{
+   await run(`window.railPoint=x=>{const matrix=el('svg').getScreenCTM(),p=new DOMPoint(x,362).matrixTransform(matrix);return {x:p.x,y:p.y};};el('svg').scrollIntoView({block:'center'});`);
+   await delay(160);
+  };
+  const mouseRail=async(type,x)=>cdp('Input.dispatchMouseEvent',{type,...await run('railPoint('+x+')'),button:'left',buttons:type==='mouseReleased'?0:1,clickCount:1});
+  await run("window.widget=document.querySelector('kelp-stock-correction');window.panel=widget.shadowRoot;window.el=s=>panel.querySelector(s);");
+  await bindRail();await capture('refit-01-before');
+  await mouseRail('mousePressed',360);await mouseRail('mouseMoved',442);await delay(80);
+  assert.equal(await run('widget.preview.quantity'),34);assert.equal(await run('widget.selected.quantity'),28);
+  await capture('refit-02-draft');
+  await mouseRail('mouseReleased',442);assert.equal(await run('widget.selected.quantity'),28);
+  await run("el('.record').focus()");await key(' ','Space',32);await delay(790);
+  assert.equal(await run('widget.selected.quantity'),34);assert.equal(await run("panel.querySelectorAll('.retainedTraces .wetLine').length"),1);
+  assert.equal(await run("el('svg').classList.contains('settled')"),false);
+  assert.ok(await run("el('.retainedTraces .wetLine').getAttribute('transform').includes('-34.8')"));
+  await capture('refit-03-settled');
+  const wetPath=await run("el('.retainedTraces .wetLine').getAttribute('transform')");
+  await bindRail();await mouseRail('mousePressed',360);await mouseRail('mouseMoved',318);await delay(80);
+  await mouseRail('mouseReleased',318);assert.equal(await run('widget.preview.quantity'),31);
+  await run("el('.record').focus()");await key(' ','Space',32);
+  assert.equal(await run("panel.querySelectorAll('.retainedTraces .wetLine').length"),2);
+  assert.equal(await run("el('.retainedTraces .wetLine').getAttribute('transform')"),wetPath);
+  await run("widget.selectedId='dulse-08'");assert.equal(await run("panel.querySelectorAll('.retainedTraces .wetLine').length"),0);
+  await run("widget.selectedId='sugar-03'");assert.equal(await run("panel.querySelectorAll('.retainedTraces .wetLine').length"),2);
+
   await isolate('stock-correction');
   await run("window.events=[];for(const type of ['kelp-preview','kelp-cancel','kelp-commit'])widget.addEventListener(type,e=>events.push([type,e.detail.id,e.composed]));el('select').focus();");
   await key('ArrowDown','ArrowDown',40);await key('Enter','Enter',13);assert.equal(await run('widget.selectedId'),'dulse-08');
   await run("el('input').focus()");await key('ArrowUp','ArrowUp',38);
   assert.equal(await run('widget.preview.delta'),1);assert.equal(await run('widget.selected.quantity'),16);
   assert.equal(await run("el('tbody').rows[1].cells[1].textContent"),'16');
-  assert.equal(await run("getComputedStyle(el('.fronds')).transitionDelay"),'0.04s');
-  assert.equal(await run("getComputedStyle(el('.scribe')).transitionDelay"),'0.2s');
+  assert.equal(await run("getComputedStyle(el('.leaf')).transitionDelay"),'0.016s');
+  assert.equal(await run("getComputedStyle(el('.scribe')).transitionDelay"),'0.12s');
   await capture('stock-correction');
   await run("el('input').focus()");await key('Escape','Escape',27);
   assert.equal(await run('widget.preview'),null);
@@ -148,6 +175,7 @@ try{
   await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true});
   await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
   await cdp('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  mobile=true;await open('/');assert.deepEqual(await run('[innerWidth,visualViewport.scale]'),[390,1],'mobile gallery');
   const targets=Object.freeze({
   "input": [
     "el('input').scrollIntoView({block:'center'})",
@@ -204,6 +232,16 @@ try{
    await cdp('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pos,id:0}]});
    await cdp('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(90);
   };
+  await isolate('stock-correction');await bindRail();
+  const touchRail=async(type,x)=>cdp('Input.dispatchTouchEvent',{type,touchPoints:x===undefined?[]:[{...await run('railPoint('+x+')'),id:0}]});
+  await touchRail('touchStart',360);await touchRail('touchMove',441);await delay(70);
+  assert.equal(await run('widget.selected.quantity'),28);assert.equal(await run('widget.preview.quantity'),34);
+  await touchRail('touchCancel');assert.equal(await run('widget.preview'),null);
+  await touchRail('touchStart',360);await touchRail('touchMove',441);await delay(70);await touchRail('touchEnd');
+  assert.equal(await run('widget.preview.quantity'),34);await capture('refit-04-mobile');
+  await tap('.record');assert.equal(await run('widget.selected.quantity'),34);
+  assert.equal(await run("panel.querySelectorAll('.retainedTraces .wetLine').length"),1);
+  assert.equal(await run("getComputedStyle(el('.wetLine')).animationName"),'none');
   await isolate('stock-correction');
   await tap('input');await key('ArrowDown','ArrowDown',40);assert.equal(await run('widget.preview.quantity'),27);
   await tap('.discard');assert.equal(await run('widget.preview'),null);assert.equal(await run('widget.selected.quantity'),28);
