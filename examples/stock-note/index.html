@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock note · Kelp Ledger UI</title>
+<link rel="stylesheet" href="./note.css"><script type="module" src="./note.js"></script>
+</head><body><main>
+<header><a href="../../">Back to Kelp Ledger</a><p class="eyebrow">Kelp Ledger / Bench card 01</p><h1>Stock note</h1><p>Recount a fictional tray and compare the recorded count with a simple reorder rule. Previewing a correction does not replace the accepted stock count.</p></header>
+<div class="tools">
+<section aria-labelledby="correction"><h2 id="correction">1. Count and record</h2><kelp-stock-correction></kelp-stock-correction></section>
+<section aria-labelledby="threshold"><h2 id="threshold">2. Review the reorder line</h2><kelp-reorder-threshold></kelp-reorder-threshold></section>
+</div>
+<section aria-labelledby="note"><p class="eyebrow">Accepted values only</p><h2 id="note">3. Review the stock note</h2><output aria-live="polite" aria-atomic="true" role="status" id="summary">Calculating the sample note…</output>
+<p>The count is fictional and not stored. Editing the reviewing tool's on-hand field lets you test a hypothetical; the note keeps the recorded tray count until you record a new one.</p>
+<button id="restore" type="button">Restore sample</button><button id="print" type="button">Print stock note</button>
+</section></main></body></html>
